@@ -8,11 +8,16 @@ import 'package:universal_platform/universal_platform.dart';
 import 'device_width.dart' if (dart.library.js_interop) 'device_width_web.dart'
     as width;
 
-/// Determines if the current platform is web or desktop (WASM compatible)
-final _isWebOrDesktop = kIsWeb ||
+/// Platform detection (WASM compatible), computed lazily on first use
+final _detectedIsWebOrDesktop = kIsWeb ||
     UniversalPlatform.isWindows ||
     UniversalPlatform.isLinux ||
     UniversalPlatform.isMacOS;
+
+/// The global [ResponsiveSizingConfig.isWebOrDesktop] override if set,
+/// otherwise platform detection. Read on every call so tests can change it.
+bool get _isWebOrDesktop =>
+    ResponsiveSizingConfig.instance.isWebOrDesktop ?? _detectedIsWebOrDesktop;
 
 /// Returns the [DeviceScreenType] that the application is currently running on
 ///

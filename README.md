@@ -25,6 +25,7 @@ Build separate layouts along two axes -- **Orientation** and **Screen Type** -- 
   - [Default Breakpoints](#default-breakpoints)
   - [Custom Breakpoints (per widget)](#custom-breakpoints-per-widget)
   - [Global Breakpoints](#global-breakpoints)
+  - [Platform Override](#platform-override-webdesktop-vs-mobile)
   - [Refined Breakpoints](#refined-breakpoints)
 - [Scroll Transform Effects](#scroll-transform-effects)
 - [API Reference](#api-reference)
@@ -36,7 +37,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  responsive_builder2: ^0.8.9
+  responsive_builder2: ^0.10.0
 ```
 
 Then import it:
@@ -332,6 +333,27 @@ void main() {
 ```
 
 Per-widget breakpoints will override global ones when provided.
+
+### Platform Override (web/desktop vs mobile)
+
+On mobile, the device width is the screen's `shortestSide` and large screens are classified as `tablet`; on web and desktop, the width is `size.width` and large screens are `desktop`. The platform is detected from the host OS, so under `flutter test` on macOS, Linux or Windows a mobile app is treated as desktop (`debugDefaultTargetPlatformOverride` has no effect).
+
+Override it globally with `ResponsiveSizingConfig.instance.isWebOrDesktop`. `null` (the default) means detect from the platform. A per-call `isWebOrDesktop` argument still wins over the global value.
+
+For an app that targets mobile only, set it for all tests in `test/flutter_test_config.dart`:
+
+```dart
+import 'dart:async';
+
+import 'package:responsive_builder2/responsive_builder2.dart';
+
+Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  ResponsiveSizingConfig.instance.isWebOrDesktop = false;
+  await testMain();
+}
+```
+
+On web builds the width is always `size.width`; the override only changes whether large screens are `desktop` or `tablet`.
 
 ### Refined Breakpoints
 
