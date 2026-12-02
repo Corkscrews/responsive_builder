@@ -97,6 +97,14 @@ class ResponsiveSizingConfig {
   /// Custom refined breakpoints that override the defaults when set.
   RefinedBreakpoints? _customRefinedBreakPoints;
 
+  /// Global override for the "web or desktop" platform check.
+  ///
+  /// `null` (the default) detects it from the platform. Set it to `false` to
+  /// treat the app as mobile, for example under `flutter test` on a desktop
+  /// host, where the host OS would otherwise make it count as desktop.
+  /// A per-call `isWebOrDesktop` argument still takes precedence.
+  bool? isWebOrDesktop;
+
   /// Sets custom breakpoints for device types and refined size categories.
   ///
   /// Parameters:

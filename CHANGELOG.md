@@ -1,3 +1,9 @@
+## 0.10.0
+
+### Features
+
+- **Global `isWebOrDesktop` override** — `ResponsiveSizingConfig.instance.isWebOrDesktop` (`bool?`, default `null`) overrides the web/desktop platform check for `getDeviceType`, `getRefinedSize`, `getValueForScreenType` and every widget built on them. Resolution order: per-call `isWebOrDesktop` argument, then this override, then platform detection. Useful under `flutter test` on a desktop host, where a mobile app was always classified as desktop.
+
 ## 0.9.0
 
 ### Bug Fixes
